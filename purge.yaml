@@ -1,0 +1,5 @@
+type: url
+env: production
+objects:
+  - https://example.com/image1.jpg
+  - https://example.com/script.js

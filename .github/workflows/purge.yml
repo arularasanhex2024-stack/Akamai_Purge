@@ -1,0 +1,31 @@
+name: Akamai Purge Trigger
+
+on:
+  push:
+    paths:
+      - 'purge.yaml'
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install httpx python-dotenv pyyaml
+
+      - name: Run Purge Script
+        run: python .github/scripts/run_purge.py
+        env:
+          AKAMAI_CLIENT_TOKEN: ${{ secrets.AKAMAI_CLIENT_TOKEN }}
+          AKAMAI_CLIENT_SECRET: ${{ secrets.AKAMAI_CLIENT_SECRET }}
+          AKAMAI_ACCESS_TOKEN: ${{ secrets.AKAMAI_ACCESS_TOKEN }}
+          AKAMAI_HOST: ${{ secrets.AKAMAI_HOST }}
